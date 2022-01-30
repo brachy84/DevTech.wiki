@@ -11,6 +11,8 @@ That includes
 If you want to use this mod you can look an the other wiki pages for help.
 The best wiki is always the code itself, if it is readable written and you understand code.
 
+Look [here](https://github.com/brachy84/DevTech/tree/master/src/main/java/com/zook/devtech/api) for the api code.
+
 Custom stone type preview
 
 ![](https://github.com/brachy84/DevTech/blob/master/examples/imgs/stoneTypeImg.png)
