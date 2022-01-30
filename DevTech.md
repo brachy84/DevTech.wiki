@@ -13,6 +13,8 @@ The best wiki is always the code itself, if it is readable written and you under
 
 Look [here](https://github.com/brachy84/DevTech/tree/master/src/main/java/com/zook/devtech/api) for the api code.
 
+If you need help come the GTCEu [discord](https://discord.gg/Au9XcVuJ5Q) and ask in #crafttweaker-support
+
 Custom stone type preview
 
 ![](https://github.com/brachy84/DevTech/blob/master/examples/imgs/stoneTypeImg.png)
