@@ -41,3 +41,36 @@ Finall add this to your ore prefix, to actually create the item.
 ```zs
 curvedPlate.createMaterialItem();
 ```
+
+# Stone Types
+Stone types will create other types of ores. To start add these imports.
+```zs
+import mods.gregtech.StoneType;
+import mods.gregtech.material.MaterialBuilder;
+```
+Now create a material that represents the stone. We are going to use Erebus umberstone. (You can use existing materials)
+```zs
+val erebusStone = MaterialBuilder(32000, "umberstone")
+    .dust(1)
+    .build();
+```
+Note: The material MUST have dust, ingot, or gem property!\
+Now we create a helper string that defines the block state.
+```zs
+val blockState = "erebus:umberstone:type=umberstone";
+```
+`erebus:umberstone` is the block id. After that you can add properties that define the block states (use multiple with `,`).\
+Finally create the stone type.
+```zs
+StoneType.create(16, "umberstone", "oreUmberstone", erebusStone, blockState);
+```
+Parameters:
+* `16` - is the numerical id. GTCEu adds from 0 - 11. I recommend to start at 16. (Starting at higher values will cause issues)
+* `"umberstone"` - the name of the stone type. Can be pretty much anything
+* `"oreUmberstone"` - is the name of the ore prefix that will be created automatically.
+* `erebusStone` - is the stone material we created earlier
+* `blockState` - is the block state string we created earlier
+* Optional - `IBlockStateMatcher` defines what blocks this type can replace in generation. (By default only replaces the Stone types block state)
+* Optional boolean - defines if a item for the ore should be generated. (Default is false)
+```zs
+```
