@@ -8,3 +8,6 @@ That includes
 * creating items via GregTech (contenttweaker but greg)
 * modify existing meta items (create batteries, food, fluid cells)
 
+Custom stone type preview
+
+![](https://github.com/brachy84/DevTech/blob/master/examples/imgs/stoneTypeImg.png)
