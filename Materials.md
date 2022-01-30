@@ -41,6 +41,11 @@ Finall add this to your ore prefix, to actually create the item.
 ```zs
 curvedPlate.createMaterialItem();
 ```
+### Resources
+Add a lang entry in a lang file for the ore prefix `item.material.oreprefix.plateCurved=Curved %s Plate`. (%s will be replaced with the material)
+To give the item a texture you need to create models for the desired material sets at `assets/gregtech/models/item/material_sets/`\
+The file name should be the material icon type in lower underscore case. In this case `plate_curved.json`
+Now you need to put a texture whereever that model points to
 
 # Stone Types
 Stone types will create other types of ores. To start add these imports.
