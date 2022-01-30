@@ -15,4 +15,29 @@ Fourth parameter `0` (long) are flags.
 * 1 = enable unification
 * 2 = self referencing
 * 3 = both
- 
+
+## Material Item
+Creating a material item is easy.
+First you need a ore prefix. Eather create one or get a existing with `OrePrefix.getByName(String name);`.\
+Next add these imports to your file
+```zs
+import mods.gregtech.material.IMaterialPredicate;
+import mods.gregtech.material.Material;
+```
+Now you need to define a generation predicate. It defines which material should actually have that item. fe. the plate item requires the material to eather have a ingot property or a gem property.
+```zs
+curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
+    return mat.hasIngot();
+} as IMaterialPredicate);
+```
+This checks if the material has a ingot property. There are predefined predicates you can use.
+```zs
+curvedPlate.setGenerationPredicate(IMaterialPredicate.hasIngot);
+curvedPlate.setGenerationPredicate(IMaterialPredicate.hasGem);
+curvedPlate.setGenerationPredicate(IMaterialPredicate.hasDust);
+curvedPlate.setGenerationPredicate(IMaterialPredicate.hasFluid);
+```
+Finall add this to your ore prefix, to actually create the item.
+```zs
+curvedPlate.createMaterialItem();
+```
