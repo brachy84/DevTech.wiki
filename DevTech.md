@@ -8,6 +8,9 @@ That includes
 * creating items via GregTech (contenttweaker but greg)
 * modify existing meta items (create batteries, food, fluid cells)
 
+If you want to use this mod you can look an the other wiki pages for help.
+The best wiki is always the code itself, if it is readable written and you understand code.
+
 Custom stone type preview
 
 ![](https://github.com/brachy84/DevTech/blob/master/examples/imgs/stoneTypeImg.png)
