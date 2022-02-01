@@ -114,7 +114,7 @@ Self eplainaratory
 .setSteamTankSize(boolean highPressure, int tankSize)
 .setSteamTankSize(false, 8000)
 ```
-# Set slot overlays
+### Set slot overlays
 Only for steam machines as normally they are defined by the recipe map.\
 Defines a texture overlay for the slots. Look at the progress bar for help.\
 If MBT is installed `String path` can be replaced with a `ITextureArea` object
