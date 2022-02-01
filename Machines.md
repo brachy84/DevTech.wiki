@@ -16,12 +16,16 @@ NOTE: the tier gets added to the id! So bronze steam would be id + 1, steel stea
 MachineBuilder.create(int id, String baseName)
 MachineBuilder.create(32000, "assembler")
 ```
+***
 ### Set the recipe map (Required!)
 Unfortunatly you can not use the brackethandler here. Later we will create custom recipe maps which you can also use.
 ```zs
 .setRecipeMap(RecipeMap recipeMap)
 .setRecipeMap(RecipeMaps.ASSEMBLER_RECIPES)
 ```
+
+***
+
 ### Set the renderer (Required!)
 There are 3 methods to get set a renderer. The base renderer is always defined by the tier.\
 1. Method: Use the base path of existing renderers. [Here](https://github.com/GregTechCEu/GregTech/blob/aba7d2e34134cb05364f4cd20f9242384a48219b/src/main/java/gregtech/client/renderer/texture/Textures.java#L83) are predefined renderers from GregTech 
