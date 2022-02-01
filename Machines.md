@@ -128,3 +128,32 @@ Finally build and register the machines.
 ```zs
 .buildAndRegister()
 ```
+
+# Examples
+```zs
+MachineBuilder.create(32000, "assembler")
+    .setRecipeMap(RecipeMaps.ASSEMBLER_RECIPES)
+    .setRenderer("machines/assembler")
+    .addTier(0)
+    .addSteamTier(false, true)
+    .addSteamTier(true)
+    .buildAndRegister();
+
+// creating a recipe map here
+val boilerRecipes as RecipeMap = RecipeMapBuilder.create("awesome_boiler")
+    .setInputs(1, 1)
+    /*.setOutputs(1)
+    .setFluidInputs(1)
+    .setFluidOutputs(1)
+    .setHidden(false)
+    .setDurationBar()*/
+    .build();
+
+MachineBuilder.create(32015, "awesome_boiler")
+    .setRecipeMap(boilerRecipes)
+    .setRenderer("generators/boiler/coal")
+    .setGenerator()
+    .addSteamTier(false, true)
+    .addSteamTier(true)
+    .buildAndRegister();
+```
