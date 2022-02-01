@@ -9,7 +9,9 @@ import mods.gregtech.recipe.RecipeMap;
 Everything that you can define for a machine is based on a `MachineBuilder` object.\
 Start at 32000 for id in ct.\
 The base name should bot contain any `:` or tier postfixes like `.lv`. Those will get added automatically.\
-
+NOTE: the tier gets added to the id! So bronze steam would be id + 1, steel steam -> id + 2, ULV -> id + 3...\
+\
+**This means you should reserve at least 15 (16 if you will use MAX) Ids for each machine.**
 ```zs
 MachineBuilder.create(int id, String baseName)
 MachineBuilder.create(32000, "assembler")
@@ -56,7 +58,73 @@ Mote: For steam machines, generator means boiler.
 
 .setMachine()
 ```
-
-
+### Set tank scaling function
+This will determine the tank size of each fluid slot in the machine. The machine takes the tier (0-14) and returns the tank size in mB. By default the default function is applied.\
+The example sets the tank size to 4000 for all tiers.
 ```zs
+.setTankScalingFunction(ITankScalingFunction tankScalingFunction)
+.setTankScalingFunction(function(tier as int) as int {
+    return 4000;
+})
+```
+## Steam machines
+The following methods are only for steam machines/boilers.
+
+### Add steam machines
+Actualy every of the following machines will automatically add steam machines, but only with this method you can set them to bricked. If `bricked` is true, it will use the texture where the bottom half is bricked (purely visual). If `highPressure` is true, the machine will be a steel machine.
+```zs
+.addSteamTier(boolean highPressure)
+.addSteamTier(false)
+
+.addSteamTier(boolean highPressure, boolean bricked)
+.addSteamTier(true, true)
+```
+
+### Set progress bar
+Only for steam machines, as the progress bar is normally defined in the RecipeMap.
+`boolean highPressure` defines for which tier you want to set the texture. String path is the path of the texture. Here the default progress bar is defined. Some bars should move in a different direction. You can define that with `MoveType` (import `mods.gregtech.machine.MoveType`). Valid values are `RIGHT`, `UP` and `DOWN`.\
+If MBT is installed `String path` can be replaced with a `ITextureArea` object
+```zs
+.setProgressBar(boolean highPressure, String path)
+.setProgressBar(false, "textures/gui/progress_bar/progress_bar_arrow_bronze.png")
+
+.setProgressBar(boolean highPressure, String path, MoveType moveType)
+.setProgressBar(false, "textures/gui/progress_bar/progress_bar_arrow_bronze.png", MoveType.RIGHT)
+```
+### Set steam conversion rate
+Determines how much Steam equals 1 EU for this specific machine (only machine, not boiler).\
+Default is `1.0`
+```zs
+.setSteamConversionRate(boolean highPressure, double conversionRate)
+.setSteamConversionRate(true, 1.5)
+```
+### Set boiler values
+Defines values for the steam behaviour.\
+`steamOutput` = how much steam is outputet per 0.5 seconds (Default 240 for highPressure and 100 for normal)\
+`coolDownInterval` = how long it will take until the boiler starts to cool down (Default 40 for highPressure and 45 for normal)\
+`coolDownRate` = how fast the machine cools down (Default 1)
+```zs
+setBoilerValues(boolean highPressure, int steamOutput);
+setBoilerValues(boolean highPressure, int steamOutput, int coolDownInterval);
+setBoilerValues(boolean highPressure, int steamOutput, int coolDownInterval, int coolDownRate);
+```
+### Set steam tank size
+Self eplainaratory
+```zs
+.setSteamTankSize(boolean highPressure, int tankSize)
+.setSteamTankSize(false, 8000)
+```
+# Set slot overlays
+Only for steam machines as normally they are defined by the recipe map.\
+Defines a texture overlay for the slots. Look at the progress bar for help.\
+If MBT is installed `String path` can be replaced with a `ITextureArea` object
+```zs
+.setSlotOverlay(boolean highPressure, String path, boolean isOutput);
+.setSlotOverlay(boolean highPressure, String path, boolean isOutput, boolean isFluid);
+.setSlotOverlay(boolean highPressure, String path, boolean isOutput, boolean isFluid, boolean isLast);
+```
+### Register
+Finally build and register the machines.
+```zs
+.buildAndRegister()
 ```
