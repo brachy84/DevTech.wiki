@@ -94,19 +94,32 @@ This example will generate curved plate only for copper since the flag was only 
 ```zs
 #loader gregtech
 
-import mods.gregtech.MaterialFlag
+import mods.gregtech.MaterialFlag;
+import mods.gregtech.MaterialFlagBuilder;
 
-MaterialFlag.builder("my_custom_flag")
+val customFlag = MaterialFlagBuilder.create("my_custom_flag")
    .requireIngot();
    .register();
 
-<material:copper>.addFlags("my_custom_flag");
+<material:copper>.addFlags(customFlag);
 
 // using curved plate prefix from above as example
 curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
-    return mat.hasFlag("my_custom_flag");
+    return mat.hasFlag(customFlag);
 } as IMaterialPredicate);
 ```
+Here a new flag is created called `my_custom_flag` which requires the ingot property. That means if the material does not have the ingot property it will be added automatically. You can require various properties and all flags.
+```zs
+.requireFlag(String flag)
+.requireFlag(MaterialFlag flag)
+.requireDust()
+.requireIngot()
+.requireGem()
+.requireFluid()
+.requirePlasma()
+.requireTool()
+```
+
 
 # Stone Types
 Stone types will create other types of ores. To start add these imports.
