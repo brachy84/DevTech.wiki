@@ -67,9 +67,7 @@ orePrefix.addRecipeHandler(function(orePrefix as OrePrefix, material as Material
     ]);
 } as IOreRecipeHandler);
 ```
-
-```zs
-```
+``helpers.getItem(orePrefix, material)` will return the item that of the material and ore prefix. For more info look [here](helpers.getItem(orePrefix, material))
 
 ### Resources
 Add a lang entry in a lang file for the ore prefix `item.material.oreprefix.plateCurved=Curved %s Plate`. (%s will be replaced with the material)
