@@ -47,6 +47,30 @@ Finall add this to your ore prefix, to actually create the item.
 ```zs
 curvedPlate.createMaterialItem();
 ```
+### Recipes
+You can add methods to auto generate recipes.\
+First add these imports:
+```zs
+import mods.gregtech.recipe.helpers;
+import mods.gregtech.ore.IOreRecipeHandler;
+```
+Then use this method on ~~your~~ any ore prefix
+```zs
+orePrefix.addRecipeHandler(IOreRecipeHandler recipeHandler);
+
+// example
+orePrefix.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
+    // here you can add any recipes like you normally do
+    // example (will add a recipe that requires a hammer and the materials plate in crafting table)
+    recipes.addShaped(helpers.getItem(orePrefix, material), [
+        [<ore:craftingToolHardHammer>, helpers.getOreEntry("plate", material)]
+    ]);
+} as IOreRecipeHandler);
+```
+
+```zs
+```
+
 ### Resources
 Add a lang entry in a lang file for the ore prefix `item.material.oreprefix.plateCurved=Curved %s Plate`. (%s will be replaced with the material)
 To give the item a texture you need to create models for the desired material sets at `assets/gregtech/models/item/material_sets/`\
