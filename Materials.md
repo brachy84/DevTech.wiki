@@ -3,14 +3,17 @@ Requires `#loader gregtech` at the top of the file.\
 Use `import mods.gregtech.ore.OrePrefix;` to import the necessary class.\
 Create a ore prefix with one of the following lines
 ```zs
+OrePrefix.registerOrePrefix(String name, float amount, @Optional String iconType, @Optional int flags);
+
+//examples
 val curvedPlate as OrePrefix = OrePrefix.registerOrePrefix("plateCurved", 1);
 val curvedPlate as OrePrefix = OrePrefix.registerOrePrefix("plateCurved", 1, "plateCurved");
 val curvedPlate as OrePrefix = OrePrefix.registerOrePrefix("plateCurved", 1, "plateCurved", 0);
 ```
-First parameter `"plateCurved"` (String) defines the name of the prefix and the ore dictionary name.\
-Second parameter `1` (float) defines the material amount. Ingot uses 1. Block uses 9;\
-Third parameter `"plateCurved"` (String) defines the material icon type (model location). By default it uses the name of the prefix.\
-Fourth parameter `0` (long) are flags.
+`name` defines the name of the prefix and the ore dictionary name.\
+`amount` defines the material amount. Ingot uses 1. Block uses 9;\
+`iconType` (optional) defines the material icon type (model location). By default it uses the name of the prefix.\
+`flags` (optional) are flags.
 * 0 = nothing (Default)
 * 1 = enable unification
 * 2 = self referencing
@@ -26,10 +29,13 @@ import mods.gregtech.material.Material;
 ```
 Now you need to define a generation predicate. It defines which material should actually have that item. fe. the plate item requires the material to eather have a ingot property or a gem property.
 ```zs
+curvedPlate.setGenerationPredicate(IMaterialPredicate predicate);
+// example
 curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
     return mat.hasIngot();
 } as IMaterialPredicate);
 ```
+`predicate` a function that returns a boolean determining if a item should be generated for that material.\
 This checks if the material has a ingot property. There are predefined predicates you can use.
 ```zs
 curvedPlate.setGenerationPredicate(IMaterialPredicate.hasIngot);
@@ -46,6 +52,61 @@ Add a lang entry in a lang file for the ore prefix `item.material.oreprefix.plat
 To give the item a texture you need to create models for the desired material sets at `assets/gregtech/models/item/material_sets/`\
 The file name should be the material icon type in lower underscore case. In this case `plate_curved.json`
 Now you need to put a texture whereever that model points to
+
+### Example
+Adds a curved plate with recipes
+```zs
+#loader gregtech
+
+import mods.gregtech.ore.OrePrefix;
+import mods.gregtech.ore.IOreRecipeHandler;
+import mods.gregtech.material.IMaterialPredicate;
+import mods.gregtech.material.Material;
+import mods.gregtech.recipe.helpers;
+
+val curvedPlate as OrePrefix = OrePrefix.registerOrePrefix("plateCurved", 1);
+
+curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
+    return mat.hasIngot();
+} as IMaterialPredicate);
+
+curvedPlate.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
+    recipes.addShaped(helpers.getItem(orePrefix, material), [
+        [<ore:craftingToolHardHammer>, helpers.getOreEntry("plate", material)]
+    ]);
+
+    <recipemap:bender>.recipeBuilder()
+        .inputs(helpers.getOreEntry("plate", material))
+        .circuit(3)
+        .outputs(helpers.getItem(orePrefix, material))
+        .EUt(24)
+        .duration(50)
+        .buildAndRegister();
+
+} as IOreRecipeHandler);
+
+curvedPlate.createMaterialItem();
+```
+
+# Material Flags
+You can create custom material flags as way to determine if something should be generated for that item.\
+This example will generate curved plate only for copper since the flag was only added to copper.
+```zs
+#loader gregtech
+
+import mods.gregtech.MaterialFlag
+
+MaterialFlag.builder("my_custom_flag")
+   .requireIngot();
+   .register();
+
+<material:copper>.addFlags("my_custom_flag");
+
+// using curved plate prefix from above as example
+curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
+    return mat.hasFlag("my_custom_flag");
+} as IMaterialPredicate);
+```
 
 # Stone Types
 Stone types will create other types of ores. To start add these imports.
