@@ -120,8 +120,8 @@ import mods.gregtech.MaterialFlag;
 import mods.gregtech.MaterialFlagBuilder;
 
 val customFlag = MaterialFlagBuilder.create("my_custom_flag")
-   .requireIngot();
-   .register();
+   .requireIngot()
+   .build();
 
 <material:copper>.addFlags(customFlag);
 
