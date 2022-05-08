@@ -62,8 +62,8 @@ orePrefix.addRecipeHandler(IOreRecipeHandler recipeHandler);
 orePrefix.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
     // here you can add any recipes like you normally do
     // example (will add a recipe that requires a hammer and the materials plate in crafting table)
-    recipes.addShaped(helpers.getItem(orePrefix, material), [
-        [<ore:craftingToolHardHammer>, helpers.getOreEntry("plate", material)]
+    recipes.addShaped(helpers.item(orePrefix, material), [
+        [<ore:craftingToolHardHammer>, helpers.ore("plate", material)]
     ]);
 } as IOreRecipeHandler);
 ```
@@ -93,14 +93,14 @@ curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
 } as IMaterialPredicate);
 
 curvedPlate.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
-    recipes.addShaped(helpers.getItem(orePrefix, material), [
-        [<ore:craftingToolHardHammer>, helpers.getOreEntry("plate", material)]
+    recipes.addShaped(helpers.item(orePrefix, material), [
+        [<ore:craftingToolHardHammer>, helpers.ore("plate", material)]
     ]);
 
     <recipemap:bender>.recipeBuilder()
-        .inputs(helpers.getOreEntry("plate", material))
+        .inputs(helpers.ore("plate", material))
         .circuit(3)
-        .outputs(helpers.getItem(orePrefix, material))
+        .outputs(helpers.item(orePrefix, material))
         .EUt(24)
         .duration(50)
         .buildAndRegister();
