@@ -47,15 +47,18 @@ Finall add this to your ore prefix, to actually create the item.
 ```zs
 curvedPlate.createMaterialItem();
 ```
-### Recipes
+### Auto generated recipes
+You must use a script without `#loader gregtech` for this!\
 You can add methods to auto generate recipes.\
 First add these imports:
 ```zs
 import mods.gregtech.recipe.Utils;
 import mods.gregtech.ore.IOreRecipeHandler;
+import mods.gregtech.ore.OrePrefix;
 ```
 Then use this method on ~~your~~ any ore prefix
 ```zs
+val orePrefix = OrePrefix.getPrefix("orePrefix");
 orePrefix.addRecipeHandler(IOreRecipeHandler recipeHandler);
 
 // example
