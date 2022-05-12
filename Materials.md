@@ -79,21 +79,31 @@ The file name should be the material icon type in lower underscore case. In this
 Now you need to put a texture whereever that model points to
 
 ### Example
-Adds a curved plate with recipes
+Adds a curved plate with recipes\
+File 1:
 ```zs
 #loader gregtech
 
 import mods.gregtech.ore.OrePrefix;
-import mods.gregtech.ore.IOreRecipeHandler;
 import mods.gregtech.material.IMaterialPredicate;
 import mods.gregtech.material.Material;
-import mods.gregtech.recipe.Utils;
 
 val curvedPlate as OrePrefix = OrePrefix.registerOrePrefix("plateCurved", 1);
 
 curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
     return mat.hasIngot();
 } as IMaterialPredicate);
+
+curvedPlate.createMaterialItem();
+```
+
+File 2:
+```zs
+import mods.gregtech.ore.OrePrefix;
+import mods.gregtech.ore.IOreRecipeHandler;
+import mods.gregtech.recipe.Utils;
+
+val curvedPlate as OrePrefix = OrePrefix.getPrefix("plateCurved");
 
 curvedPlate.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
     recipes.addShaped(Utils.item(orePrefix, material), [
@@ -109,8 +119,6 @@ curvedPlate.addRecipeHandler(function(orePrefix as OrePrefix, material as Materi
         .buildAndRegister();
 
 } as IOreRecipeHandler);
-
-curvedPlate.createMaterialItem();
 ```
 
 # Material Flags
