@@ -56,9 +56,12 @@ import mods.gregtech.recipe.Utils;
 import mods.gregtech.ore.IOreRecipeHandler;
 import mods.gregtech.ore.OrePrefix;
 ```
-Then use this method on ~~your~~ any ore prefix
+Then get your desired ore prefix:
 ```zs
 val orePrefix = OrePrefix.getPrefix("orePrefix");
+```
+And finally use this method on ~~your~~ any ore prefix
+```zs
 orePrefix.addRecipeHandler(IOreRecipeHandler recipeHandler);
 
 // example
@@ -70,7 +73,7 @@ orePrefix.addRecipeHandler(function(orePrefix as OrePrefix, material as Material
     ]);
 } as IOreRecipeHandler);
 ```
-`helpers.getItem(orePrefix, material)` will return the item that of the material and ore prefix. For more info look [here](https://github.com/brachy84/DevTech/wiki/Recipe-Helper)
+`Utils.item(orePrefix, material)` will return the item that of the material and ore prefix. For more info look [here](https://github.com/brachy84/DevTech/wiki/Recipe-Helper)
 
 ### Resources
 Add a lang entry in a lang file for the ore prefix `item.material.oreprefix.plateCurved=Curved %s Plate`. (%s will be replaced with the material)
