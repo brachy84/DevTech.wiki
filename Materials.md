@@ -51,7 +51,7 @@ curvedPlate.createMaterialItem();
 You can add methods to auto generate recipes.\
 First add these imports:
 ```zs
-import mods.gregtech.recipe.helpers;
+import mods.gregtech.recipe.Utils;
 import mods.gregtech.ore.IOreRecipeHandler;
 ```
 Then use this method on ~~your~~ any ore prefix
@@ -62,8 +62,8 @@ orePrefix.addRecipeHandler(IOreRecipeHandler recipeHandler);
 orePrefix.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
     // here you can add any recipes like you normally do
     // example (will add a recipe that requires a hammer and the materials plate in crafting table)
-    recipes.addShaped(helpers.item(orePrefix, material), [
-        [<ore:craftingToolHardHammer>, helpers.ore("plate", material)]
+    recipes.addShaped(Utils.item(orePrefix, material), [
+        [<ore:craftingToolHardHammer>, Utils.ore("plate", material)]
     ]);
 } as IOreRecipeHandler);
 ```
@@ -84,7 +84,7 @@ import mods.gregtech.ore.OrePrefix;
 import mods.gregtech.ore.IOreRecipeHandler;
 import mods.gregtech.material.IMaterialPredicate;
 import mods.gregtech.material.Material;
-import mods.gregtech.recipe.helpers;
+import mods.gregtech.recipe.Utils;
 
 val curvedPlate as OrePrefix = OrePrefix.registerOrePrefix("plateCurved", 1);
 
@@ -93,14 +93,14 @@ curvedPlate.setGenerationPredicate(function(mat as Material) as bool {
 } as IMaterialPredicate);
 
 curvedPlate.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
-    recipes.addShaped(helpers.item(orePrefix, material), [
-        [<ore:craftingToolHardHammer>, helpers.ore("plate", material)]
+    recipes.addShaped(Utils.item(orePrefix, material), [
+        [<ore:craftingToolHardHammer>, Utils.ore("plate", material)]
     ]);
 
     <recipemap:bender>.recipeBuilder()
-        .inputs(helpers.ore("plate", material))
+        .inputs(Utils.ore("plate", material))
         .circuit(3)
-        .outputs(helpers.item(orePrefix, material))
+        .outputs(Utils.item(orePrefix, material))
         .EUt(24)
         .duration(50)
         .buildAndRegister();
