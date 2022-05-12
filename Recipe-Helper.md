@@ -1,3 +1,5 @@
+**The recipe helper can only be used in scripts without `#loader gregtech`**
+
 `import mods.gregtech.recipe.Utils;`\
 This class adds some helpers to get items for ore prefixes and materials.\
 Usefull for custom ore prefix recipe handlers.\
