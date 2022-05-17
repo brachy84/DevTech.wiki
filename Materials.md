@@ -62,10 +62,10 @@ val orePrefix = OrePrefix.getPrefix("orePrefix");
 ```
 And finally use this method on ~~your~~ any ore prefix
 ```zs
-orePrefix.addRecipeHandler(IOreRecipeHandler recipeHandler);
+orePrefix.generateRecipes(IOreRecipeHandler recipeHandler);
 
 // example
-orePrefix.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
+orePrefix.generateRecipes(function(orePrefix as OrePrefix, material as Material) {
     // here you can add any recipes like you normally do
     // example (will add a recipe that requires a hammer and the materials plate in crafting table)
     recipes.addShaped(Utils.item(orePrefix, material), [
@@ -108,7 +108,7 @@ import mods.gregtech.recipe.Utils;
 
 val curvedPlate as OrePrefix = OrePrefix.getPrefix("plateCurved");
 
-curvedPlate.addRecipeHandler(function(orePrefix as OrePrefix, material as Material) {
+curvedPlate.generateRecipes(function(orePrefix as OrePrefix, material as Material) {
     recipes.addShaped(Utils.item(orePrefix, material), [
         [<ore:craftingToolHardHammer>, Utils.ore("plate", material)]
     ]);
